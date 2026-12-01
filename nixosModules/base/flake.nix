@@ -2,7 +2,7 @@
   description = "Opinionated NixOS base config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = _: {
@@ -202,7 +202,10 @@
 
         settings = {
           # Enable flakes and new 'nix' command
-          experimental-features = "nix-command flakes";
+          experimental-features = [
+            "flakes"
+            "nix-command"
+          ];
           # Deduplicate and optimize nix store
           auto-optimise-store = true;
 
@@ -265,7 +268,7 @@
       services.timesyncd.servers = [ "time.cloudflare.com" ];
 
       networking.nftables.enable = true;
-      services.resolved.dnsovertls = "opportunistic";
+      services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
 
       # Reboots hanged system
       services.watchdogd.enable = true;
