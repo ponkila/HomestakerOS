@@ -19,7 +19,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     git-hooks-nix.inputs.nixpkgs.follows = "nixpkgs";
     git-hooks-nix.url = "github:cachix/git-hooks.nix";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     ponkila.url = "github:ponkila/HomestakerOS?dir=nixosModules/base";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     treefmt-nix.url = "github:numtide/treefmt-nix";
@@ -190,7 +190,7 @@
                 '';
                 wantedBy = [ "multi-user.target" ];
               };
-              system.stateVersion = "25.11";
+              system.stateVersion = "26.11";
             }
           ];
         };
